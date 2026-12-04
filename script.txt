@@ -1,0 +1,79 @@
+USE [online_class]
+GO
+/****** Object:  Table [dbo].[CourseData]    Script Date: 21-02-2025 17:55:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CourseData](
+	[cid] [int] IDENTITY(1,1) NOT NULL,
+	[coursename] [nvarchar](100) NULL,
+	[description] [nvarchar](500) NULL,
+	[price] [nvarchar](50) NULL,
+	[discount] [nvarchar](50) NULL,
+	[coursedate] [date] NULL,
+	[finalamount] [nvarchar](50) NULL,
+	[fulldesc] [nvarchar](1000) NULL,
+	[videolink] [nvarchar](1000) NULL,
+	[authername] [nvarchar](50) NULL,
+	[thumnailimg] [nvarchar](50) NULL,
+ CONSTRAINT [PK_CourseData] PRIMARY KEY CLUSTERED 
+(
+	[cid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[purchase_course]    Script Date: 21-02-2025 17:55:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[purchase_course](
+	[purchase_cid] [int] IDENTITY(1,1) NOT NULL,
+	[cid] [int] NULL,
+	[cusid] [int] NULL,
+ CONSTRAINT [PK_purchase_course] PRIMARY KEY CLUSTERED 
+(
+	[purchase_cid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Registration]    Script Date: 21-02-2025 17:55:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Registration](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[name] [nvarchar](max) NULL,
+	[email] [nvarchar](max) NULL,
+	[mobile] [nvarchar](50) NULL,
+	[password] [nvarchar](50) NULL,
+ CONSTRAINT [PK_Registration] PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RegistrationInstru]    Script Date: 21-02-2025 17:55:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RegistrationInstru](
+	[idInstructor] [int] IDENTITY(1,1) NOT NULL,
+	[fname] [nvarchar](50) NULL,
+	[lname] [nvarchar](50) NULL,
+	[mobile] [varchar](10) NULL,
+	[district] [nvarchar](50) NULL,
+	[state] [nvarchar](50) NULL,
+	[education] [nvarchar](50) NULL,
+	[experience] [nvarchar](50) NULL,
+	[email] [nvarchar](50) NULL,
+	[password] [nvarchar](50) NULL,
+ CONSTRAINT [PK_RegistrationInstru] PRIMARY KEY CLUSTERED 
+(
+	[idInstructor] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO

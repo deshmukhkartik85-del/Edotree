@@ -70,4 +70,32 @@ edotree/
 ├── package.json            # Dependencies and scripts
 └── README.md               # Project documentation
 
+## 🛠️ Installation & Setup
 
+Follow these steps to run **Edotree** locally on your Windows machine.
+
+### Prerequisites
+* **Visual Studio** (2012 or later) with the **ASP.NET and web development** workload installed.
+* **SQL Server** & **SQL Server Management Studio (SSMS)** (if your project uses a local database).
+
+### Steps to Run
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/deshmukhkartik85-del/localrepo.git
+
+2. **Open the project in Visual Studio**
+   * Launch **Visual Studio**.
+   * Go to **File > Open > Web Site** (or **Project/Solution**) and select the cloned `Online_Course` / `Edotree` folder.
+
+3. **Configure the Database (if applicable)**
+   * Open **SQL Server Management Studio (SSMS)** and restore or attach your database.
+   * Open the `Web.config` file in the root directory and update the `<connectionStrings>` tag with your local SQL Server instance name and database credentials.
+
+4. **Restore Packages & Build**
+   * Right-click the solution in the **Solution Explorer** and select **Restore NuGet Packages** (if any external libraries are used).
+   * Press `Ctrl + Shift + B` to build the solution and ensure there are no errors.
+
+5. **Run the Application**
+   * Right-click `index.html` or your main `.aspx` landing page (such as `Login.aspx` or `Dashboard.aspx`) in the Solution Explorer and choose **Set As Start Page**.
+   * Press **`F5`** (or click the **IIS Express** play button) to launch the site in your browser.
